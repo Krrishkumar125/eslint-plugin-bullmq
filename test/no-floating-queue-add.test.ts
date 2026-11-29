@@ -29,6 +29,13 @@ ruleTester.run('no-floating-queue-add', rule, {
       errors: [{ messageId: 'floating', data: { call: 'queue.addBulk' } }],
     },
     {
+      // top-level await is not allowed in a CommonJS script, so no fix
+      code: `const { Queue } = require('bullmq');\nconst queue = new Queue('q');\nqueue.add('x', {});`,
+      languageOptions: { sourceType: 'script' },
+      output: null,
+      errors: [{ messageId: 'floating' }],
+    },
+    {
       // no fix where await is not allowed
       code: imp + `function signup(u) { queue.add('welcome', u); }`,
       output: null,

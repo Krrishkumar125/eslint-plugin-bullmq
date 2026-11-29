@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.2.0 (2026-11-26)
+## 0.2.0 (2026-11-29)
 
 - New rule `no-floating-queue-add` (recommended: error): `queue.add()` or `addBulk()` on a BullMQ `Queue` or `FlowProducer`
   whose promise nobody awaits, including inside `forEach`. Needs no type information. `--fix` adds `await` inside async
-  functions and at the top level of ES modules.
+  functions and at the top level of ES modules. The module check reads `sourceType` from the parsed program, which also
+  fixes the type check on ESLint 10 types (same fix as #3 by @cloudgpuapp).
 - `--fix` support. `worker-connection-max-retries` sets `maxRetriesPerRequest: null` on a client created inline in the Worker
   options (a client in a variable stays a suggestion, since other code may share it). `valid-job-id` replaces `:` with `-`.
 - `no-jobid-dedupe-with-remove-on-complete` suggests `removeOnComplete: { age: 86400 }`.
