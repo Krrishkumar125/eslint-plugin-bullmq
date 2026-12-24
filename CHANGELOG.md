@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 (2026-12-24)
+
+- New rule `no-remove-on-fail-true` (recommended: warn, strict: error): warns on `removeOnFail: true`, `removeOnFail: 0`, or `removeOnFail: { count: 0 }` in `Queue.add`, `addBulk`/`opts`, `defaultJobOptions`, and `Queue`/`Worker` constructors, with a suggestion for `{ count: 1000 }` (#2).
+- New rule `require-graceful-shutdown` (recommended: warn, strict: error): warns when a BullMQ `Worker` is never closed on `SIGTERM` or `SIGINT` (or via a shutdown helper), staying quiet when the instance escapes to a caller (#1).
+
 ## 0.2.0 (2026-11-29)
 
 - New rule `no-floating-queue-add` (recommended: error): `queue.add()` or `addBulk()` on a BullMQ `Queue` or `FlowProducer`

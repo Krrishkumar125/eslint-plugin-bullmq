@@ -8,7 +8,9 @@ describe('plugin', () => {
     expect(Object.keys(plugin.rules).sort()).toEqual([
       'no-floating-queue-add',
       'no-jobid-dedupe-with-remove-on-complete',
+      'no-remove-on-fail-true',
       'require-error-listener',
+      'require-graceful-shutdown',
       'valid-job-id',
       'worker-connection-max-retries',
     ]);
@@ -30,12 +32,14 @@ describe('plugin', () => {
        const worker = new Worker('emails', async () => {}, { connection });
        const queue = new Queue('emails', { connection });
        queue.on('error', console.error);
-       queue.add('send', {}, { jobId: 'user:1', removeOnComplete: true });`,
+       queue.add('send', {}, { jobId: 'user:1', removeOnComplete: true, removeOnFail: true });`,
     );
     expect(result?.messages.map((m) => m.ruleId).sort()).toEqual([
       'bullmq/no-floating-queue-add',
       'bullmq/no-jobid-dedupe-with-remove-on-complete',
+      'bullmq/no-remove-on-fail-true',
       'bullmq/require-error-listener',
+      'bullmq/require-graceful-shutdown',
       'bullmq/valid-job-id',
       'bullmq/worker-connection-max-retries',
     ]);
@@ -54,6 +58,7 @@ const queue = new Queue('emails', { connection: { host: 'redis' } });
 queue.on('error', console.error);
 const worker = new Worker('emails', async () => {}, { connection: new IORedis(url) });
 worker.on('error', console.error);
+process.on('SIGTERM', () => worker.close());
 queue.add('send', {}, { jobId: 'user:1' });
 `,
     );
@@ -63,6 +68,7 @@ const queue = new Queue('emails', { connection: { host: 'redis' } });
 queue.on('error', console.error);
 const worker = new Worker('emails', async () => {}, { connection: new IORedis(url, { maxRetriesPerRequest: null }) });
 worker.on('error', console.error);
+process.on('SIGTERM', () => worker.close());
 await queue.add('send', {}, { jobId: 'user-1' });
 `);
     expect(result?.messages).toEqual([]);
