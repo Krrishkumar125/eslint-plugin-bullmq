@@ -40,6 +40,21 @@ ruleTester.run('require-graceful-shutdown', rule, {
     `import { Worker } from 'bullmq';
          const worker = new Worker('emails', fn, { connection });
          afterAll(async () => { await worker.close(); });`,
+    // Worker stored on an object property or assigned out (escapes)
+    `import { Worker } from 'bullmq';
+     const worker = new Worker('emails', fn, { connection });
+     const holder = { worker };`,
+    `import { Worker } from 'bullmq';
+     let target;
+     const worker = new Worker('emails', fn, { connection });
+     target = worker;`,
+    `import { Worker } from 'bullmq';
+     const getWorker = () => { const worker = new Worker('emails', fn, { connection }); return () => worker; };`,
+    // Worker assigned via AssignmentExpression and closed on SIGTERM
+    `import { Worker } from 'bullmq';
+     let worker;
+     worker = new Worker('emails', fn, { connection });
+     process.on('SIGTERM', () => worker.close());`,
     // Non-bullmq Worker (e.g. worker_threads)
     `import { Worker } from 'node:worker_threads';
          const worker = new Worker('./job.js');`,

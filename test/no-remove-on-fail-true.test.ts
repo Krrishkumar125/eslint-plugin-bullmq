@@ -16,6 +16,8 @@ ruleTester.run('no-remove-on-fail-true', rule, {
     "new Queue('emails', { defaultJobOptions: { removeOnFail: { count: 1000 } } });",
     "new Worker('emails', processor, { removeOnFail: { count: 500 } });",
     'const unrelated = { removeOnFail: true };',
+    "new Other('emails', { removeOnFail: true });",
+    "new bullmq.Other('emails', { removeOnFail: true });",
   ],
   invalid: [
     {
@@ -75,6 +77,15 @@ ruleTester.run('no-remove-on-fail-true', rule, {
           suggestions: suggest(
             "new Worker('emails', processor, { removeOnFail: { count: 1000 } });",
           ),
+        },
+      ],
+    },
+    {
+      code: "new bullmq.Queue('emails', { removeOnFail: true });",
+      errors: [
+        {
+          messageId: 'discards',
+          suggestions: suggest("new bullmq.Queue('emails', { removeOnFail: { count: 1000 } });"),
         },
       ],
     },
