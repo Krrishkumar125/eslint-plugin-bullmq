@@ -14,6 +14,8 @@ usually found in production first.
 | [valid-job-id](docs/rules/valid-job-id.md)                                                       | custom `jobId` containing `:` or an integer (BullMQ throws)    | error       | error  | ✅  | ✅  |
 | [no-jobid-dedupe-with-remove-on-complete](docs/rules/no-jobid-dedupe-with-remove-on-complete.md) | `jobId` dedupe silently disabled by `removeOnComplete: true`   | warn        | error  |     | ✅  |
 | [no-floating-queue-add](docs/rules/no-floating-queue-add.md)                                     | `queue.add()` / `addBulk()` whose promise nobody awaits        | error       | error  | ✅  |     |
+| [no-remove-on-fail-true](docs/rules/no-remove-on-fail-true.md)                                   | `removeOnFail: true` or `{ count: 0 }` discarding failed jobs  | warn        | error  |     | ✅  |
+| [require-graceful-shutdown](docs/rules/require-graceful-shutdown.md)                             | `Worker` never closed on `SIGTERM` or `SIGINT`                 | warn        | error  |     |     |
 
 🔧 `eslint --fix` applies it. 💡 your editor offers it. `--fix` only makes changes that cannot alter working code: it adds
 `await` where that is valid, sets `maxRetriesPerRequest: null` on a client only the Worker uses, and swaps `:` in a job id BullMQ

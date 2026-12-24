@@ -1,7 +1,9 @@
 import type { ESLint, Linter, Rule } from 'eslint';
 import noDedupeRemove from './rules/no-jobid-dedupe-with-remove-on-complete.js';
 import noFloatingQueueAdd from './rules/no-floating-queue-add.js';
+import noRemoveOnFailTrue from './rules/no-remove-on-fail-true.js';
 import requireErrorListener from './rules/require-error-listener.js';
+import requireGracefulShutdown from './rules/require-graceful-shutdown.js';
 import validJobId from './rules/valid-job-id.js';
 import workerConnectionMaxRetries from './rules/worker-connection-max-retries.js';
 
@@ -11,6 +13,8 @@ const rules: Record<string, Rule.RuleModule> = {
   'valid-job-id': validJobId,
   'no-jobid-dedupe-with-remove-on-complete': noDedupeRemove,
   'no-floating-queue-add': noFloatingQueueAdd,
+  'no-remove-on-fail-true': noRemoveOnFailTrue,
+  'require-graceful-shutdown': requireGracefulShutdown,
 };
 
 const recommendedRules: Linter.RulesRecord = {
@@ -19,13 +23,15 @@ const recommendedRules: Linter.RulesRecord = {
   'bullmq/valid-job-id': 'error',
   'bullmq/no-jobid-dedupe-with-remove-on-complete': 'warn',
   'bullmq/no-floating-queue-add': 'error',
+  'bullmq/no-remove-on-fail-true': 'warn',
+  'bullmq/require-graceful-shutdown': 'warn',
 };
 const strictRules: Linter.RulesRecord = Object.fromEntries(
   Object.keys(recommendedRules).map((k) => [k, 'error']),
 );
 
 const plugin = {
-  meta: { name: 'eslint-plugin-bullmq', version: '0.2.0' },
+  meta: { name: 'eslint-plugin-bullmq', version: '0.3.0' },
   rules,
   configs: {} as {
     recommended: Linter.Config & { rules: Linter.RulesRecord };
